@@ -1,0 +1,2 @@
+
+from reator_matematico.tools.validador_cnpj import ValidadorCNPJ
