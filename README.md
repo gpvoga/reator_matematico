@@ -37,41 +37,23 @@ Este repositorio contem os pacotes matematicos utilizado pelo pricer a55
 
   1. Consulta na base de dados a55
      1. Variaveis de ambiente
-      ``` 
-                   DB_REDSHIFT_HOST=''
-                   DB_REDSHIFT_NAME=''
-                   DB_REDSHIFT_USER=''
-                   DB_REDSHIFT_PASSWORD=''
-                   DB_REDSHIFT_PORT=''
-        
-                   DB_BANK_HOST=''
-                   DB_BANK_NAME=''
-                   DB_BANK_USER=''
-                   DB_BANK_PASSWORD=''
-                   DB_BANK_PORT=''
-   
-                   DB_BLING_HOST=''
-                   DB_BLING_NAME=''
-                   DB_BLING_USER=''
-                   DB_BLING_PASSWORD=''
-                   DB_BLING_PORT=''
-        
-                   DB_PARCERIA_HOST=''
-                   DB_PARCERIA_NAME=''
-                   DB_PARCERIA_USER=''
-                   DB_PARCERIA_PASSWORD=''
-                   DB_PARCERIA_PORT=''
+      ```       
+                   DB_<NOME>_HOST=''
+                   DB_<NOME>_NAME=''
+                   DB_<NOME>_USER=''
+                   DB_<NOME>_PASSWORD=''
+                   DB_<NOME>_PORT=''
        ```
       1. Consulta genérica à base de dados
             1. Inicialização
             ``` 
                from reator_matematico import db_execute, registro
                # inicia o cursor 
-               cursor_ = db_execute(config.DB_REDSHIFT['HOST'],
-                                    config.DB_REDSHIFT['NAME'],
-                                    config.DB_REDSHIFT['USER'],
-                                    config.DB_REDSHIFT['PASSWORD'],
-                                    config.DB_REDSHIFT['PORT'])
+               cursor_ = db_execute(config.DB_<NOME>['HOST'],
+                                    config.DB_<NOME>['NAME'],
+                                    config.DB_<NOME>['USER'],
+                                    config.DB_<NOME>['PASSWORD'],
+                                    config.DB_<NOME>['PORT'])
                
                # instancia o modulo de insert 
                registro = registro(Cursor=cursor_, n_insert=200)
@@ -154,140 +136,8 @@ Este repositorio contem os pacotes matematicos utilizado pelo pricer a55
                                                           where_propriedade)  
          ```
 
-  3. Consulta de extrato bancário simples
-     
-       ``` 
-                   from reator_matematico import  TransacaoExtrato
-                   class_extato = TransacaoExtrato()
-        
-                   result = consulta_extrato.conta_listagem(+CNPJ, ~bank_code)
-                   result = consulta_extrato.consulta_transacao_conta_lista(+conta_lista, 
-                                                                           +formato={dict, list, data}, 
-                                                                           +data_formato=0, 
-                                                                           fluxo={-1, 0, 1}, 
-                                                                           classificador ={True, False})
-   
-                   result = consulta_extrato.consulta_transacao_extrato_lista(+CNPJ,
-                                                                              +formato={dict, list, data}, 
-                                                                              +data_formato=0, 
-                                                                              +fluxo={-1, 0, 1}, 
-                                                                              +classificador ={True, False} )
-   
-                   result = consulta_extrato.consulta_transacao_extrato_separado_lista(+CNPJ,
-                                                                                       +formato={dict, list, data}, 
-                                                                                       +data_formato=0, 
-                                                                                       +fluxo={-1, 0, 1}, 
-                                                                                       +classificador ={True, False} )
-   
-                   transacao_grupo, despesa_grupo = consulta_extrato.consulta_transacao_IO_lista(+CNPJ,
-                                                                                                 +formato={dict, list, data}, 
-                                                                                                 +data_formato=0, 
-                                                                                                 +fluxo={-1, 0, 1}, 
-                                                                                                 +classificador ={True, False})
-                    faturamento, despesa = consulta_extrato.consulta_faturamento_despesa(+CNPJ, 
-                                                                                         +formato={dict, list, data},  
-                                                                                         +data_formato=0, 
-                                                                                         +periodo='diario', 
-                                                                                         +bank='bank')
-                   result = consulta_extrato.consulta_faturamento_extrato(+CNPJ, 
-                                                                          +formato={dict, list, data},  
-                                                                          +data_formato=0, 
-                                                                          +periodo='diario', 
-                                                                          +bank='bank')
-       ```
-
-consulta de extrato bancario classificado
-
-     ``` 
-                   from reator_matematico import  TransacaoExtratoClassificado
-                   class_extato = TransacaoExtratoClassificado()
-        
-                   result = consulta_extrato.conta_listagem(+CNPJ, ~bank_code, consulta_cnpj={False, True})
-   
-                   result = consulta_extrato.consulta_transacao_classificada_conta_lista(+conta_lista, 
-                                                                                        +formato={dict, list, data}, 
-                                                                                        +data_formato=0)
-   
-                   result = consulta_extrato.consulta_transacao(+CNPJ,
-                                                                ~bank_code,
-                                                                +formato={dict, list, data}, 
-                                                                +data_formato=0, 
-                                                                +fluxo={-1, 0, 1}, 
-                                                                +classificador ={True, False} )
-   
-                   fluxo_de_cada_classe, classe_lista = consulta_extrato.consulta_faturamento_classe(CNPJ, 
-                                                                                                    +formato={dict, list}, 
-                                                                                                    +periodo={'diario',mensal} 
-                                                                                                    ~transacao_classificado=None)
-       
-                   fluxo_de_caixa, classe_lista = consulta_extrato.consulta_fluxo_caixa(+CNPJ, 
-                                                                                        +formato={dict, list}, 
-                                                                                        +periodo={'diario',mensal} 
-                                                                                        ~transacao_classificado=None)
-       
-                   fluxo_de_caixa_resumido = consulta_extrato.calcula_entrada_saida(+fluxo_de_caixa_todas_as_classes)
-     ```
-
-consulta de extrato geral (bancario ou parceria)
-
-```  
-                   from reator_matematico import  ExtratoGeral
-                   class_extato = ExtratoGeral()
-   
-                   result = class_extrato.consulta_tranasacao_geral(CNPJ)
-                   result = class_extrato.consulta_fluxo_geral(CNPJ, periodo={mensal, diario}, limit_date{None, yyyy-mm-dd)
-
-```
-Consulta extrato parceria
-
-``` 
-                   from reator_matematico import  TransacaoExtratoParceiro
-                   class_extato = TransacaoExtratoParceiro()
-   
-                   result = class_extrato.listagem_cnpj_parceiro() # lista todos os cnpj e respectivos parceiros
-       
-            
-                   result = class_extrato.coleta_extrato_parceria(CNPJ,
-                                                                 formato={'dict', 'list', 'data'} 
-                                                                 prazo={'today', 'all'})
-       
-                   result = class_extrato.consulta_faturameto(CNPJ, 
-                                                              formato={'dict', 'list', 'data'} 
-                                                              periodo = {'diario', 'mensal'}
-                                                              prazo={'today', 'all'})
-``` 
-
-consulta de extrato bling
-
-```
-                   from reator_matematico import  TransacaoBling
-                   class_extato = TransacaoBling()
-       
-                   Transacao_lista = class_extato.consulta_transacao(CNPJ, Loja=None)
-       
-                   result = class_extato.consulta_faturamento(CNPJ, 
-                                                              Loja=None, 
-                                                              Periodo = {'diario', 'mensal'}
-                                                              TRansacao_lista=None  )
-       
-                   result = class_extato.consulta_faturamento_produto(Loja=None, 
-                                                                      Periodo = {'diario', 'mensal'}
-                                                                      TRansacao_lista=None  )
-       
-                   result = class_extato.consulta_faturamento_recorrente(Loja=None, 
-                                                                         Periodo = {'diario', 'mensal'}
-                                                                         TRansacao_lista=None  )
-       
-                   result = class_extato.consulta_faturamento_produto_recorrente(Loja=None, 
-                                                                                 Periodo = {'diario', 'mensal'}
-                                                                                 TRansacao_lista=None  )
-       
-       
-       
-```
 1) Tools 
    1) 
-
 
 1) Modulo Estatistico
 

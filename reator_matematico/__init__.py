@@ -36,12 +36,6 @@ from reator_matematico.suporte_db.registro_database import registro
 from reator_matematico.estatistica.estatistica_descritiva import EstatisticaDescritiva
 from reator_matematico.estatistica.analise_bivariada import AnaliseBivariada
 
-# # consulta de extratos
-# from reator_matematico.consulta_extrato.consulta_extrato_simples import TransacaoExtrato
-# from reator_matematico.consulta_extrato.consulta_extrato_parceria import TransacaoExtratoParceiro
-# from reator_matematico.consulta_extrato.consulta_extrato_classificado import TransacaoExtratoClassificado
-# from reator_matematico.consulta_extrato.consulta_extrato_geral import ExtratoGeral
-# from reator_matematico.consulta_extrato.consulta_extrato_bling import TransacaoBling
 
 from loguru import logger
 logger.add(sys.stderr, level='INFO')
